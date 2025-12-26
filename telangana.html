@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Telangana – Explore</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .title {
+      animation: fadeIn 1.5s ease-in-out;
+      text-align: center;
+      font-size: 40px;
+      color: darkred;
+    }
+
+    .content-box {
+      width: 60%;
+      margin: auto;
+      margin-top: 30px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(6px);
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+      animation: slideUp 1.3s ease-in-out;
+      transition: 0.5s;
+    }
+
+    .content-box:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 25px gold;
+    }
+
+    .option-btn {
+      margin: 10px;
+      padding: 12px 18px;
+      width: 60%;
+      border: none;
+      font-weight: bold;
+      border-radius: 10px;
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+      background: linear-gradient(to right, #ff9966, #ff5e62);
+      box-shadow: 0 0 10px black;
+      transition: 0.4s;
+    }
+
+    .option-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 20px yellow;
+      background: green;
+    }
+
+    .display-area {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 12px;
+      min-height: 200px;
+      animation: fadeIn 1.2s ease-in-out;
+      transition: 0.4s;
+    }
+
+    .display-area img {
+      width: 220px;
+      border-radius: 12px;
+      margin-top: 10px;
+      box-shadow: 0 0 15px black;
+      transition: 0.4s;
+    }
+
+    .display-area img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px yellow;
+    }
+
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes slideUp { from {opacity: 0; transform: translateY(50px);} to {opacity: 1; transform: translateY(0);} }
+  </style>
+
+  <script>
+    function showContent(type) {
+      const box = document.getElementById("showBox");
+
+      if (type === 'food') {
+        box.innerHTML = `
+          <h2>Famous Food</h2>
+          <img src="https://curlytales.com/wp-content/uploads/2022/07/Untitled-design-2022-07-25T105549.084-1170x658.jpg">
+          <p>Hyderabadi Biryani is world famous!</p>
+        `;
+      }
+
+      if (type === 'place') {
+        box.innerHTML = `
+          <h2>Famous Place</h2>
+          <img src="https://thumbs.dreamstime.com/z/charminar-monument-hyderabad-india-most-famous-building-also-one-buildings-150154335.jpg">
+          <p>Charminar is the pride of Telangana.</p>
+        `;
+      }
+
+      if (type === 'dance') {
+        box.innerHTML = `
+          <h2>Famous Dance</h2>
+          <img src="https://indiantempless.in/wp-content/uploads/2023/12/photo_2023-12-14_00-04-42-7-edited.jpg">
+          <p>Perini Shiva Tandavam is Telangana’s heritage dance.</p>
+        `;
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <h1 class="title">Telangana</h1>
+
+  <div class="content-box">
+    <!-- Buttons Inside Box -->
+    <button class="option-btn" onclick="showContent('food')">Famous Food</button>
+    <button class="option-btn" onclick="showContent('place')">Famous Place</button>
+    <button class="option-btn" onclick="showContent('dance')">Famous Dance</button>
+
+    <div id="showBox" class="display-area">
+      <p>Click a button to view information!</p>
+    </div>
+  </div>
+
+</body>
+</html>

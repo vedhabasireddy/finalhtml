@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Andhra Pradesh – Explore</title>
+
+  <style>
+    .title {
+      animation: fadeIn 1.5s ease-in-out;
+      text-align: center;
+      font-size: 40px;
+      color: darkblue;
+    }
+
+    .content-box {
+      width: 60%;
+      margin: auto;
+      margin-top: 30px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(6px);
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+      animation: slideUp 1.3s ease-in-out;
+      transition: 0.5s;
+    }
+
+    .content-box:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 25px skyblue;
+    }
+
+    .option-btn {
+      margin: 10px;
+      padding: 12px 18px;
+      width: 60%;
+      border: none;
+      font-weight: bold;
+      border-radius: 10px;
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      box-shadow: 0 0 10px black;
+      transition: 0.4s;
+    }
+
+    .option-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 20px yellow;
+      background: darkgreen;
+    }
+
+    .display-area {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 12px;
+      min-height: 200px;
+      animation: fadeIn 1.2s ease-in-out;
+      transition: 0.4s;
+    }
+
+    .display-area img {
+      width: 220px;
+      border-radius: 12px;
+      margin-top: 10px;
+      box-shadow: 0 0 15px black;
+      transition: 0.4s;
+    }
+
+    .display-area img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px yellow;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <script>
+    function showContent(type) {
+      const box = document.getElementById("showBox");
+
+      if (type === 'food') {
+        box.innerHTML = `
+          <h2>Famous Food</h2>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfOUIuCn4ahSjF4ME8wl01Z7cczGVQDs1eLw&s">
+          <p>Gongura Pachadi is a traditional and famous dish of Andhra Pradesh.</p>
+        `;
+      }
+
+      if (type === 'place') {
+        box.innerHTML = `
+          <h2>Famous Place</h2>
+          <img src="https://lh3.googleusercontent.com/gpms-cs-s/APRy3c9aPUBPcRTCNvz_YcVc64BAEqM41HlddibyBjegqt8wYkLLI2kyE1ESWdvndf7LRSOrQjTb9Zdtsyipu1nwoRQsHDuDCGl6u8ylI4sahSPwvTRmfQkZyKBPR-IbeqfZDWYO2Vmxiw=s1360-w1360-h1020-rw">
+          <p>Tirupati Balaji Temple is one of the most sacred temples in India.</p>
+        `;
+      }
+
+      if (type === 'dance') {
+        box.innerHTML = `
+          <h2>Famous Dance</h2>
+          <img src="https://im.hunt.in/cg/Andhra/About/Entertainment/kuchipudidance.jpg">
+          <p>Kuchipudi is the classical dance form of Andhra Pradesh.</p>
+        `;
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <h1 class="title">Andhra Pradesh</h1>
+
+  <div class="content-box">
+    <button class="option-btn" onclick="showContent('food')">Famous Food</button>
+    <button class="option-btn" onclick="showContent('place')">Famous Place</button>
+    <button class="option-btn" onclick="showContent('dance')">Famous Dance</button>
+
+    <div id="showBox" class="display-area">
+      <p>Click a button to view information!</p>
+    </div>
+  </div>
+
+</body>
+</html>

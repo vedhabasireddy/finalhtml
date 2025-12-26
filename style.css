@@ -1,0 +1,135 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: url('https://i.pinimg.com/originals/8f/fa/4c/8ffa4cdd4d210ee2f6939f73e88f19a9.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #222;
+  text-align: center;
+}
+
+header {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  background: rgba(255, 255, 255, 0.9);
+  margin: 30px auto;
+  width: 80%;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+button {
+  background-color: #ff9933;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;                                                                                    
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #cc7a29;
+}
+
+.gallery img, .monument-card img {
+  width: 250px;
+  border-radius: 10px;
+  margin: 10px;
+}
+
+.monument-card {
+  margin-bottom: 20px;
+}
+
+footer {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 10px;
+}
+
+/* ------------------ Staggered photo animations (added only) ------------------ */
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .gallery img, .monument-card img {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Prepare images for staggered entrance */
+.gallery img, .monument-card img {
+  opacity: 0;
+  transform: translateY(18px) scale(0.995);
+  animation-name: photoIn;
+  animation-duration: 560ms;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(.2,.9,.3,1);
+  /* default delay 0 so single images still animate */
+  animation-delay: 0s;
+}
+
+/* Staggered delays for gallery images (each next image appears shortly after previous)
+   Adjust 0.12s to make the stagger faster/slower. Added up to 12 items; add more nth-child rules if needed. */
+.gallery img:nth-child(1)  { animation-delay: 0s; }
+.gallery img:nth-child(2)  { animation-delay: 0.5s; }
+.gallery img:nth-child(3)  { animation-delay: 1s; }
+.gallery img:nth-child(4)  { animation-delay: 1.5s; }
+.gallery img:nth-child(5)  { animation-delay: 2s; }
+.gallery img:nth-child(6)  { animation-delay: 2.5s; }
+.gallery img:nth-child(7)  { animation-delay: 3s; }
+.gallery img:nth-child(8)  { animation-delay: 3.5s; }
+.gallery img:nth-child(9)  { animation-delay: 4s; }
+.gallery img:nth-child(10) { animation-delay: 4.5s; }
+.gallery img:nth-child(11) { animation-delay: 5s; }
+.gallery img:nth-child(12) { animation-delay: 5.5s; }
+
+/* If your .gallery elements are nested (e.g. <div class="gallery"><img>...), nth-child refers to each img among its siblings.
+   If images don't stagger as expected, ensure the images are direct children of the .gallery container. */
+
+/* Small hover polish after entrance */
+@media (hover: hover) {
+  .gallery img:hover, .monument-card img:hover {
+    transform: translateY(-8px) scale(1.03);
+    transition: transform 420ms cubic-bezier(.2,.9,.3,1);
+  }
+}
+
+/* Keyframes for the photo entrance */
+@keyframes photoIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.995);
+    filter: blur(2px) saturate(0.98);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.01);
+    filter: blur(0px) saturate(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: none;
+  }
+}
+
+/* Optional: quickly fade-in any existing images that are already visible (fallback) *

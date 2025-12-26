@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Explore India</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .main-layout {
+      display: flex;
+      justify-content: space-between;
+      width: 90%;
+      margin: auto;
+      animation: fadeIn 1.5s;
+    }
+
+    .side-menu {
+      width: 20%;
+      background: rgba(255,255,255,0.5);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px black;
+      backdrop-filter: blur(5px);
+    }
+
+    .side-menu h2 {
+      color: darkred;
+      text-shadow: 1px 1px white;
+    }
+
+    .state-btn {
+      display: block;
+      margin: 10px;
+      padding: 10px;
+      background: linear-gradient(to right, #ff9966, #ff5e62);
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+      text-align: center;
+    }
+    /* Smooth Zoom + Glow Effect for Left & Right Boxes */
+.side-menu {
+  animation: sideFade 1.5s ease-in-out;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.side-menu:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+}
+
+/* Fade-in from bottom animation */
+@keyframes sideFade {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button hover glow + bounce effect */
+.state-btn {
+  transition: transform 0.4s, background 0.4s, box-shadow 0.4s;
+}
+
+.state-btn:hover {
+  transform: scale(1.15) rotate(-3deg);
+  box-shadow: 0 0 15px yellow;
+}
+
+/* India map smooth hover */
+.map {
+  transition: transform 0.6s ease-in-out, box-shadow 0.6s;
+}
+
+.map:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px gold;
+}
+
+
+    .state-btn:hover {
+      transform: scale(1.1);
+      background: green;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 class="title">Explore India</h1>
+
+  <div class="main-layout">
+
+    <!-- LEFT SIDE STATES -->
+    <div class="side-menu">
+      <h2>States</h2>
+      <a href="andhra.html" class="state-btn">Andhra Pradesh</a>
+      <a href="telangana.html" class="state-btn">Telangana</a>
+      <a href="tamilnadu.html" class="state-btn">Tamil Nadu</a>
+      <a href="karnataka.html" class="state-btn">Karnataka</a>
+    </div>
+
+    <!-- CENTER INDIA MAP -->
+    <div style="width: 50%; text-align:center;">
+      <img class="map" src="https://maps-india-in.com/img/0/india-map-image-with-state-name.jpg" alt="India Map" style="width:100%; border-radius:15px;">
+    </div>
+
+    <!-- RIGHT SIDE STATES -->
+    <div class="side-menu">
+      <h2>States</h2>
+      <a href="kerala.html" class="state-btn">Kerala</a>
+      <a href="maharashtra.html" class="state-btn">Maharashtra</a>
+      <a href="gujarat.html" class="state-btn">Gujarat</a>
+      <a href="rajasthan.html" class="state-btn">Rajasthan</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
